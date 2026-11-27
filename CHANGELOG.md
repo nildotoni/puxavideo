@@ -2,6 +2,12 @@
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-11-27
+
+- Interface em inglês e português: segue o idioma do sistema e tem o botão 🌎 para trocar.
+- Mensagens de erro traduzidas nos dois idiomas.
+- Correção: endereços com `?` davam erro 404.
+
 ## [1.0.0] - 2026-11-27
 
 Primeira versão. 🎉
@@ -15,4 +21,5 @@ Primeira versão. 🎉
 - `.exe` para Windows com yt-dlp e ffmpeg embutidos: não precisa instalar nada.
 - Atalho na Área de Trabalho e no Menu Iniciar.
 
+[1.1.0]: https://github.com/nildotoni/puxavideo/releases/tag/v1.1.0
 [1.0.0]: https://github.com/nildotoni/puxavideo/releases/tag/v1.0.0

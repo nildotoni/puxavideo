@@ -19,6 +19,7 @@
   h1 span { background: linear-gradient(90deg, var(--cor), var(--cor2)); -webkit-background-clip: text; color: transparent; }
   header small { color: var(--fraco); display: block; font-size: 13px; }
   header .sair { margin-left: auto; }
+  header .idioma { font-size: 13px; padding: 6px 10px; }
   .card { background: var(--card); border: 1px solid var(--linha); border-radius: 14px; padding: 18px; }
   textarea {
     width: 100%; min-height: 84px; resize: vertical; padding: 12px 14px; border-radius: 10px;
@@ -68,27 +69,28 @@
     <img src="/icone.ico" alt="">
     <div>
       <h1><span>PuxaVídeo</span></h1>
-      <small>TikTok, Instagram, YouTube, X, Facebook e mais de mil sites</small>
+      <small data-i18n="subtitulo"></small>
     </div>
-    <button class="sair" id="sair" title="Fecha o app (ele também fecha sozinho uns minutos depois que você fecha esta aba)">Fechar app</button>
+    <button class="sair idioma" id="idioma" title="Português / English">🌎 EN</button>
+    <button id="sair" data-i18n="fechar_app" data-i18n-title="fechar_app_dica"></button>
   </header>
 
   <div class="aviso" id="aviso"></div>
 
   <div class="card">
-    <textarea id="links" placeholder="Cole o link aqui (pode colar vários, um por linha)" autofocus></textarea>
+    <textarea id="links" data-i18n-ph="placeholder" autofocus></textarea>
     <div class="linha">
-      <button id="colar" title="Cola o que está na área de transferência">📋 Colar</button>
+      <button id="colar" data-i18n="colar" data-i18n-title="colar_dica"></button>
       <div class="seg" id="modo">
-        <button data-modo="video" class="ativo">🎬 Vídeo MP4</button>
-        <button data-modo="audio">🎵 Só áudio MP3</button>
+        <button data-modo="video" class="ativo" data-i18n="video"></button>
+        <button data-modo="audio" data-i18n="audio"></button>
       </div>
-      <button class="principal" id="baixar">Baixar</button>
+      <button class="principal" id="baixar" data-i18n="baixar"></button>
     </div>
     <div class="linha">
-      <label for="cookies">Usar login do navegador:</label>
-      <select id="cookies" title="Para reels e vídeos que pedem login. Feche o navegador escolhido antes de baixar.">
-        <option value="">Não (padrão)</option>
+      <label for="cookies" data-i18n="login"></label>
+      <select id="cookies" data-i18n-title="login_dica">
+        <option value="" data-i18n="login_nao"></option>
         <option value="chrome">Chrome</option>
         <option value="edge">Edge</option>
         <option value="firefox">Firefox</option>
@@ -96,24 +98,123 @@
         <option value="opera">Opera</option>
         <option value="operagx">Opera GX</option>
       </select>
-      <label style="margin-left:auto"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> baixa</label>
-      <button id="atualizarYt" title="Os sites mudam: se algo parar de baixar, atualize">⟳ Atualizar yt-dlp</button>
+      <label style="margin-left:auto" data-i18n-html="atalho_teclado"></label>
+      <button id="atualizarYt" data-i18n="atualizar" data-i18n-title="atualizar_dica"></button>
     </div>
     <div class="pasta">
-      Salvando em <code id="pasta">…</code>
-      <button id="trocar">Trocar</button>
-      <button id="abrirPasta">Abrir pasta</button>
+      <span data-i18n="salvando_em"></span> <code id="pasta">…</code>
+      <button id="trocar" data-i18n="trocar"></button>
+      <button id="abrirPasta" data-i18n="abrir_pasta"></button>
     </div>
   </div>
 
-  <h2>Downloads <button id="limpar">Limpar concluídos</button></h2>
-  <div id="lista"><div class="vazio">Nenhum download ainda. Cole um link acima.</div></div>
+  <h2>Downloads <button id="limpar" data-i18n="limpar"></button></h2>
+  <div id="lista"></div>
 </main>
 
 <script>
+const TEXTOS = {
+  pt: {
+    subtitulo: "TikTok, Instagram, YouTube, X, Facebook e mais de mil sites",
+    fechar_app: "Fechar app",
+    fechar_app_dica: "Fecha o app (ele também fecha sozinho uns minutos depois que você fecha esta aba)",
+    placeholder: "Cole o link aqui (pode colar vários, um por linha)",
+    colar: "📋 Colar", colar_dica: "Cola o que está na área de transferência",
+    video: "🎬 Vídeo MP4", audio: "🎵 Só áudio MP3", baixar: "Baixar",
+    login: "Usar login do navegador:", login_nao: "Não (padrão)",
+    login_dica: "Para reels e vídeos que pedem login. Feche o navegador escolhido antes de baixar.",
+    atalho_teclado: "<kbd>Ctrl</kbd>+<kbd>Enter</kbd> baixa",
+    atualizar: "⟳ Atualizar yt-dlp", atualizando: "Atualizando…",
+    atualizar_dica: "Os sites mudam: se algo parar de baixar, atualize",
+    salvando_em: "Salvando em", trocar: "Trocar", abrir_pasta: "Abrir pasta",
+    limpar: "Limpar concluídos", vazio: "Nenhum download ainda. Cole um link acima.",
+    preparando: "Preparando…", faltam: "faltam {eta}", cancelar: "Cancelar",
+    mostrar: "Mostrar na pasta", repetir: "Tentar de novo",
+    fechar_nav: "Fechar navegador e tentar de novo",
+    fechar_nav_dica: "Fecha o navegador escolhido (todas as janelas) e baixa de novo",
+    fechar_nav_confirma: "Fechar o navegador agora? Abas abertas podem ser restauradas depois pelo próprio navegador.",
+    selo_pronto: "✓ pronto", selo_erro: "erro", selo_video: "vídeo", selo_audio: "áudio",
+    selo_fila: "na fila", selo_cancelado: "cancelado",
+    sem_ytdlp_aviso: "yt-dlp não está instalado. Abra o PowerShell e rode: winget install yt-dlp.yt-dlp",
+    app_fechado: "O PuxaVídeo foi fechado. Abra de novo pelo atalho.",
+    app_fechado_tela: "PuxaVídeo fechado. Pode fechar esta aba.",
+    sem_clipboard: "Não consegui ler a área de transferência. Cole com Ctrl+V.",
+    "@travado": "O navegador está aberto (ou rodando perto do relógio) e travou os cookies. Feche o navegador e tente de novo, ou use o botão ao lado.",
+    "@sem_cookies": "Não achei os cookies desse navegador. Confira se escolheu o navegador certo.",
+    "@login": "O site pediu login. Escolha em 'Usar login do navegador' o navegador em que você está logado (Opera GX, Chrome...) e tente de novo.",
+    "@nao_suportado": "Esse link não é de um site suportado ou não é de um vídeo.",
+    "@acesso": "Não consegui acessar o vídeo. Pode ser link errado, vídeo apagado ou yt-dlp desatualizado.",
+    "@sem_ytdlp": "yt-dlp não encontrado. Rode: winget install yt-dlp.yt-dlp",
+    "@sem_links": "Cole pelo menos um link começando com http.",
+    "@sem_navegador": "Esse download não usou login de navegador.",
+    detalhe: "Detalhe",
+    demo: ["Receita de pão em 5 minutos", "Pôr do sol na praia", "Podcast episódio 42"],
+  },
+  en: {
+    subtitulo: "TikTok, Instagram, YouTube, X, Facebook and 1000+ sites",
+    fechar_app: "Quit app",
+    fechar_app_dica: "Quits the app (it also quits by itself a few minutes after you close this tab)",
+    placeholder: "Paste the link here (you can paste several, one per line)",
+    colar: "📋 Paste", colar_dica: "Paste what's on your clipboard",
+    video: "🎬 MP4 video", audio: "🎵 MP3 audio only", baixar: "Download",
+    login: "Use browser login:", login_nao: "No (default)",
+    login_dica: "For reels and videos that require login. Close the chosen browser before downloading.",
+    atalho_teclado: "<kbd>Ctrl</kbd>+<kbd>Enter</kbd> downloads",
+    atualizar: "⟳ Update yt-dlp", atualizando: "Updating…",
+    atualizar_dica: "Sites change: if something stops downloading, update",
+    salvando_em: "Saving to", trocar: "Change", abrir_pasta: "Open folder",
+    limpar: "Clear finished", vazio: "No downloads yet. Paste a link above.",
+    preparando: "Getting ready…", faltam: "{eta} left", cancelar: "Cancel",
+    mostrar: "Show in folder", repetir: "Try again",
+    fechar_nav: "Close browser and retry",
+    fechar_nav_dica: "Closes the chosen browser (all windows) and downloads again",
+    fechar_nav_confirma: "Close the browser now? Your browser can restore open tabs afterwards.",
+    selo_pronto: "✓ done", selo_erro: "error", selo_video: "video", selo_audio: "audio",
+    selo_fila: "queued", selo_cancelado: "canceled",
+    sem_ytdlp_aviso: "yt-dlp is not installed. Open PowerShell and run: winget install yt-dlp.yt-dlp",
+    app_fechado: "PuxaVídeo has been closed. Open it again from the shortcut.",
+    app_fechado_tela: "PuxaVídeo closed. You can close this tab.",
+    sem_clipboard: "Couldn't read the clipboard. Paste with Ctrl+V.",
+    "@travado": "The browser is open (or running near the clock) and is locking its cookies. Close the browser and try again, or use the button next to this.",
+    "@sem_cookies": "Couldn't find this browser's cookies. Check that you picked the right browser.",
+    "@login": "The site requires login. Under 'Use browser login', pick the browser where you're logged in (Opera GX, Chrome...) and try again.",
+    "@nao_suportado": "This link isn't from a supported site, or it isn't a video.",
+    "@acesso": "Couldn't access the video. The link may be wrong, the video deleted, or yt-dlp outdated.",
+    "@sem_ytdlp": "yt-dlp not found. Run: winget install yt-dlp.yt-dlp",
+    "@sem_links": "Paste at least one link starting with http.",
+    "@sem_navegador": "This download didn't use a browser login.",
+    detalhe: "Details",
+    demo: ["5-minute bread recipe", "Sunset at the beach", "Podcast episode 42"],
+  },
+};
+
 const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+let idioma = params.get("lang") || localStorage.getItem("pv-idioma") ||
+             ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+if (!TEXTOS[idioma]) idioma = "en";
+const t = chave => TEXTOS[idioma][chave] ?? TEXTOS.pt[chave] ?? chave;
 let modo = "video";
 let carregouConfig = false;
+let ultimas = [];
+
+// "@codigo" ou "@codigo|detalhe" vindo do servidor -> texto no idioma escolhido.
+function msg(m) {
+  m = String(m || "");
+  if (!m.startsWith("@")) return m;
+  const [codigo, detalhe] = m.split(/\|(.*)/s);
+  return t(codigo) + (detalhe ? ` ${t("detalhe")}: ${detalhe}` : "");
+}
+
+function aplicarIdioma() {
+  document.documentElement.lang = idioma === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll("[data-i18n-title]").forEach(el => el.title = t(el.dataset.i18nTitle));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  $("#idioma").textContent = idioma === "pt" ? "🌎 EN" : "🌎 PT";
+  desenhar(ultimas);
+}
 
 async function api(caminho, dados) {
   const r = await fetch(caminho, dados === undefined ? {} : {
@@ -124,10 +225,10 @@ async function api(caminho, dados) {
   return j;
 }
 
-function aviso(msg) {
+function aviso(m) {
   const a = $("#aviso");
-  a.textContent = msg || "";
-  a.style.display = msg ? "block" : "none";
+  a.textContent = msg(m);
+  a.style.display = m ? "block" : "none";
 }
 
 function marcarModo(m) {
@@ -142,44 +243,46 @@ function site(url) {
 }
 
 function desenhar(tarefas) {
+  ultimas = tarefas;
   const lista = $("#lista");
   if (!tarefas.length) {
-    lista.innerHTML = '<div class="vazio">Nenhum download ainda. Cole um link acima.</div>';
+    lista.innerHTML = `<div class="vazio">${esc(t("vazio"))}</div>`;
     return;
   }
-  lista.innerHTML = tarefas.map(t => {
-    const nome = t.titulo || site(t.url);
-    const arquivo = t.arquivos.length ? t.arquivos[t.arquivos.length - 1].split(/[\\/]/).pop() : "";
-    let info = esc(t.url), extra = "", acao = "";
-    if (t.status === "baixando") {
-      info = t.pct != null ? `${t.pct.toFixed(0)}% · ${esc(t.vel)} · faltam ${esc(t.eta)}` : "Preparando…";
-      extra = `<div class="barra"><div style="width:${t.pct || 2}%"></div></div>`;
-      acao = `<button data-cancelar="${t.id}">Cancelar</button>`;
-    } else if (t.status === "na fila") {
-      acao = `<button data-cancelar="${t.id}">Cancelar</button>`;
-    } else if (t.status === "pronto") {
-      info = esc(arquivo) + (t.arquivos.length > 1 ? ` (+${t.arquivos.length - 1})` : "");
-      acao = `<button data-abrir="${t.id}">Mostrar na pasta</button>`;
-    } else if (t.status === "erro") {
-      const travado = t.erro.startsWith("TRAVADO: ");
-      extra = `<div class="erro">${esc(travado ? t.erro.slice(9) : t.erro)}</div>`;
+  lista.innerHTML = tarefas.map(x => {
+    const nome = x.titulo || site(x.url);
+    const arquivo = x.arquivos.length ? x.arquivos[x.arquivos.length - 1].split(/[\\/]/).pop() : "";
+    let info = esc(x.url), extra = "", acao = "";
+    if (x.status === "baixando") {
+      info = x.pct != null ? `${x.pct.toFixed(0)}% · ${esc(x.vel)} · ${esc(t("faltam").replace("{eta}", x.eta))}` : esc(t("preparando"));
+      extra = `<div class="barra"><div style="width:${x.pct || 2}%"></div></div>`;
+      acao = `<button data-cancelar="${x.id}">${esc(t("cancelar"))}</button>`;
+    } else if (x.status === "na fila") {
+      acao = `<button data-cancelar="${x.id}">${esc(t("cancelar"))}</button>`;
+    } else if (x.status === "pronto") {
+      info = esc(arquivo) + (x.arquivos.length > 1 ? ` (+${x.arquivos.length - 1})` : "");
+      acao = `<button data-abrir="${x.id}">${esc(t("mostrar"))}</button>`;
+    } else if (x.status === "erro") {
+      const travado = x.erro === "@travado";
+      extra = `<div class="erro">${esc(msg(x.erro))}</div>`;
       acao = travado
-        ? `<button data-fechar="${t.id}" title="Fecha o navegador escolhido (todas as janelas) e baixa de novo">Fechar navegador e tentar de novo</button>`
-        : `<button data-repetir="${esc(t.url)}">Tentar de novo</button>`;
+        ? `<button data-fechar="${x.id}" title="${esc(t("fechar_nav_dica"))}">${esc(t("fechar_nav"))}</button>`
+        : `<button data-repetir="${esc(x.url)}">${esc(t("repetir"))}</button>`;
     }
-    const selo = {pronto: "✓ pronto", erro: "erro", baixando: t.modo === "audio" ? "áudio" : "vídeo",
-                  "na fila": "na fila", cancelado: "cancelado"}[t.status] || t.status;
+    const selo = {pronto: t("selo_pronto"), erro: t("selo_erro"),
+                  baixando: x.modo === "audio" ? t("selo_audio") : t("selo_video"),
+                  "na fila": t("selo_fila"), cancelado: t("selo_cancelado")}[x.status] || x.status;
     return `<div class="tarefa">
-      <div class="topo"><span class="selo ${t.status}">${selo}</span>
+      <div class="topo"><span class="selo ${x.status}">${esc(selo)}</span>
         <div class="nome" title="${esc(nome)}">${esc(nome)}</div>${acao}</div>
-      <div class="info" title="${esc(t.url)}">${info}</div>${extra}</div>`;
+      <div class="info" title="${esc(x.url)}">${info}</div>${extra}</div>`;
   }).join("");
 }
 
 async function atualizar() {
   try {
     const e = await api("/api/estado");
-    aviso(e.ytdlp ? "" : "yt-dlp não está instalado. Abra o PowerShell e rode: winget install yt-dlp.yt-dlp");
+    aviso(e.ytdlp ? "" : t("sem_ytdlp_aviso"));
     $("#pasta").textContent = e.config.pasta;
     $("#pasta").title = e.config.pasta;
     if (!carregouConfig) {
@@ -189,7 +292,7 @@ async function atualizar() {
     }
     desenhar(e.tarefas);
   } catch {
-    aviso("O PuxaVídeo foi fechado. Abra de novo pelo atalho.");
+    aviso(t("app_fechado"));
   }
 }
 
@@ -206,14 +309,19 @@ async function baixar(texto) {
   atualizar();
 }
 
+$("#idioma").onclick = () => {
+  idioma = idioma === "pt" ? "en" : "pt";
+  localStorage.setItem("pv-idioma", idioma);
+  aplicarIdioma();
+};
 $("#baixar").onclick = () => baixar();
 $("#links").addEventListener("keydown", e => { if (e.key === "Enter" && e.ctrlKey) baixar(); });
 $("#colar").onclick = async () => {
   try {
-    const t = await navigator.clipboard.readText();
+    const c = await navigator.clipboard.readText();
     const atual = $("#links").value.trim();
-    $("#links").value = atual ? atual + "\n" + t : t;
-  } catch { aviso("Não consegui ler a área de transferência. Cole com Ctrl+V."); }
+    $("#links").value = atual ? atual + "\n" + c : c;
+  } catch { aviso(t("sem_clipboard")); }
   $("#links").focus();
 };
 document.querySelectorAll("#modo button").forEach(b => b.onclick = () => marcarModo(b.dataset.modo));
@@ -222,7 +330,7 @@ $("#abrirPasta").onclick = () => api("/api/abrir", {});
 $("#limpar").onclick = () => api("/api/limpar", {}).then(atualizar);
 $("#sair").onclick = async () => {
   await api("/api/sair", {}).catch(() => {});
-  document.body.innerHTML = '<main><div class="vazio" style="margin-top:80px">PuxaVídeo fechado. Pode fechar esta aba.</div></main>';
+  document.body.innerHTML = `<main><div class="vazio" style="margin-top:80px">${esc(t("app_fechado_tela"))}</div></main>`;
   clearInterval(relogio);
 };
 $("#lista").onclick = e => {
@@ -231,27 +339,29 @@ $("#lista").onclick = e => {
   if (b.dataset.abrir) api("/api/abrir", {id: b.dataset.abrir});
   if (b.dataset.cancelar) api("/api/cancelar", {id: b.dataset.cancelar}).then(atualizar);
   if (b.dataset.repetir) baixar(b.dataset.repetir);
-  if (b.dataset.fechar && confirm("Fechar o navegador agora? Abas abertas podem ser restauradas depois pelo próprio navegador."))
+  if (b.dataset.fechar && confirm(t("fechar_nav_confirma")))
     api("/api/fechar-e-repetir", {id: b.dataset.fechar}).then(atualizar).catch(e => aviso(e.message));
 };
 $("#atualizarYt").onclick = async () => {
   const b = $("#atualizarYt");
-  b.disabled = true; b.textContent = "Atualizando…";
+  b.disabled = true; b.textContent = t("atualizando");
   try { const r = await api("/api/atualizar", {}); aviso(""); alert("yt-dlp: " + r.msg); }
   catch (e) { aviso(e.message); }
-  b.disabled = false; b.textContent = "⟳ Atualizar yt-dlp";
+  b.disabled = false; b.textContent = t("atualizar");
 };
 
+aplicarIdioma();
 let relogio;
-if (location.search.includes("demo")) {
-  // Modo demonstração (para prints do README): dados de exemplo, sem tocar no servidor.
-  $("#pasta").textContent = "C:\\Users\\voce\\Downloads\\PuxaVideo";
+if (params.has("demo")) {
+  // Modo demonstração (para prints do README): dados de exemplo, sem tocar no servidor. Use ?demo&lang=en para inglês.
+  const [d1, d2, d3] = t("demo");
+  $("#pasta").textContent = idioma === "pt" ? "C:\\Users\\voce\\Downloads\\PuxaVideo" : "C:\\Users\\you\\Downloads\\PuxaVideo";
   $("#cookies").value = "operagx";
   $("#links").value = "https://www.instagram.com/reel/...";
   desenhar([
-    {id: "1", url: "https://www.tiktok.com/@exemplo/video/1", status: "baixando", modo: "video", pct: 64, vel: "8.20MiB/s", eta: "00:02", titulo: "Receita de pão em 5 minutos", arquivos: []},
-    {id: "2", url: "https://www.instagram.com/reel/abc", status: "pronto", modo: "video", titulo: "Pôr do sol na praia", arquivos: ["C:\\x\\praia - Pôr do sol na praia [abc].mp4"]},
-    {id: "3", url: "https://www.youtube.com/watch?v=xyz", status: "pronto", modo: "audio", titulo: "Podcast episódio 42", arquivos: ["C:\\x\\Podcast episódio 42 [xyz].mp3"]},
+    {id: "1", url: "https://www.tiktok.com/@exemplo/video/1", status: "baixando", modo: "video", pct: 64, vel: "8.20MiB/s", eta: "00:02", titulo: d1, arquivos: []},
+    {id: "2", url: "https://www.instagram.com/reel/abc", status: "pronto", modo: "video", titulo: d2, arquivos: [`C:\\x\\${d2} [abc].mp4`]},
+    {id: "3", url: "https://www.youtube.com/watch?v=xyz", status: "pronto", modo: "audio", titulo: d3, arquivos: [`C:\\x\\${d3} [xyz].mp3`]},
   ]);
 } else {
   atualizar();

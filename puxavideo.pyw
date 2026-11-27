@@ -129,7 +129,7 @@ def executar(tid: str) -> None:
             return
         base = comando_ytdlp()
         if not base:
-            atualizar(tid, status="erro", erro="yt-dlp não encontrado. Rode: winget install yt-dlp.yt-dlp")
+            atualizar(tid, status="erro", erro="@sem_ytdlp")
             return
         Path(t["pasta"]).mkdir(parents=True, exist_ok=True)
         cmd = base + montar_args(t["url"], t["modo"], t["pasta"], t["cookies"])
@@ -178,19 +178,18 @@ def executar(tid: str) -> None:
 
 
 def traduzir_erro(erro: str) -> str:
+    """Converte o erro do yt-dlp num código "@nome" (ou "@nome|detalhe"); a página mostra o texto no idioma escolhido."""
     e = erro.lower()
     if "could not copy" in e and "cookie" in e:
-        return ("TRAVADO: o navegador está aberto (ou rodando perto do relógio) e travou os cookies. "
-                "Feche o navegador e tente de novo, ou use o botão 'Fechar navegador e tentar de novo'.")
+        return "@travado"
     if "could not find" in e and "cookie" in e:
-        return "Não achei os cookies desse navegador. Confira se escolheu o navegador certo."
+        return "@sem_cookies"
     if "login" in e or "cookies" in e or "rate-limit" in e or "private" in e:
-        return ("O site pediu login. Escolha em 'Usar login do navegador' o navegador em que você "
-                "está logado (Opera GX, Chrome...) e tente de novo.")
+        return "@login"
     if "unsupported url" in e:
-        return "Esse link não é de um site suportado ou não é de um vídeo."
+        return "@nao_suportado"
     if "unable to download" in e or "http error" in e:
-        return "Não consegui acessar o vídeo. Pode ser link errado, vídeo apagado ou yt-dlp desatualizado. Detalhe: " + erro
+        return "@acesso|" + erro
     return erro.replace("ERROR: ", "")
 
 
@@ -294,7 +293,7 @@ class Handler(BaseHTTPRequestHandler):
             salvar_config(cfg)
             urls = [u.strip() for u in str(dados.get("urls", "")).split() if u.strip().startswith("http")]
             if not urls:
-                return self.responder({"erro": "Cole pelo menos um link começando com http."}, 400)
+                return self.responder({"erro": "@sem_links"}, 400)
             ids = [nova_tarefa(u, cfg) for u in urls]
             self.responder({"ids": ids})
 
@@ -329,7 +328,7 @@ class Handler(BaseHTTPRequestHandler):
             with trava:
                 t = tarefas.get(dados.get("id"))
             if not t or not t["cookies"]:
-                return self.responder({"erro": "Tarefa sem navegador escolhido."}, 400)
+                return self.responder({"erro": "@sem_navegador"}, 400)
             fechar_navegador(t["cookies"])
             cfg["cookies"] = t["cookies"]
             self.responder({"ids": [nova_tarefa(t["url"], {**cfg, "modo": t["modo"]})]})
@@ -337,7 +336,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/api/atualizar":
             base = comando_ytdlp()
             if not base:
-                return self.responder({"erro": "yt-dlp não encontrado."}, 400)
+                return self.responder({"erro": "@sem_ytdlp"}, 400)
             out = subprocess.run(base + ["-U"], capture_output=True, text=True, encoding="utf-8",
                                  errors="replace", creationflags=SEM_JANELA, timeout=180)
             texto = (out.stdout + out.stderr).strip().splitlines()

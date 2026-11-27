@@ -1,6 +1,6 @@
 # Como contribuir
 
-> 🌎 **English speakers:** issues and pull requests in English are very welcome! Quick start: `python puxavideo.pyw` runs the app from source (Python standard library only, plus yt-dlp on PATH), and `build.ps1` builds the Windows `.exe`. A top wish is an **English UI**: all strings live in `web/index.html` and in `traduzir_erro()` in `puxavideo.pyw`.
+> 🌎 **English speakers:** issues and pull requests in English are very welcome! Quick start: `python puxavideo.pyw` runs the app from source (Python standard library only, plus yt-dlp on PATH), and `build.ps1` builds the Windows `.exe`. Want PuxaVídeo in your language? All UI strings live in the `TEXTOS` object in `web/index.html`. Copy the `en` block, translate it, and open a PR.
 
 Que bom que você quer ajudar! 🎉 Toda contribuição vale: relatar um bug, sugerir uma ideia, melhorar o texto ou mandar código.
 
@@ -43,7 +43,7 @@ A página abre em `http://127.0.0.1:8765`. Para ver a tela com dados de exemplo,
 3. Teste baixando pelo menos um vídeo e, se mexeu no build, rode `build.ps1` e abra o `.exe`.
 4. Escreva o commit e o PR explicando o porquê da mudança.
 
-Textos da interface e do código estão em português. Se preferir escrever o PR em inglês, tudo bem.
+Os textos da interface ficam no objeto `TEXTOS` do `web/index.html` (português e inglês). Para adicionar um idioma, copie um dos blocos e traduza. O código está em português. Se preferir escrever o PR em inglês, tudo bem.
 
 ## Código de conduta
 

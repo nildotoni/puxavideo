@@ -32,6 +32,7 @@ Baixe vídeos do TikTok, Instagram, YouTube, X, Facebook e de [mais de mil sites
 - **Vídeo MP4 ou só o áudio em MP3.**
 - **Vários de uma vez:** cole uma lista de links, um por linha.
 - **Reels e vídeos que pedem login:** usa o login do seu navegador (Chrome, Edge, Firefox, Brave, Opera, Opera GX).
+- **Em português e inglês:** segue o idioma do Windows, e o botão 🌎 troca quando você quiser.
 - **Sempre funcionando:** botão para atualizar o yt-dlp quando algum site mudar.
 
 ## 🚀 Começando em 1 minuto
