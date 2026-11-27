@@ -1,5 +1,7 @@
 # Como contribuir
 
+> 🌎 **English speakers:** issues and pull requests in English are very welcome! Quick start: `python puxavideo.pyw` runs the app from source (Python standard library only, plus yt-dlp on PATH), and `build.ps1` builds the Windows `.exe`. A top wish is an **English UI**: all strings live in `web/index.html` and in `traduzir_erro()` in `puxavideo.pyw`.
+
 Que bom que você quer ajudar! 🎉 Toda contribuição vale: relatar um bug, sugerir uma ideia, melhorar o texto ou mandar código.
 
 ## Relatar um problema

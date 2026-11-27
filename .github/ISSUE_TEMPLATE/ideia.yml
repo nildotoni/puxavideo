@@ -1,5 +1,5 @@
-name: 💡 Ideia / sugestão
-description: Uma melhoria ou recurso novo
+name: 💡 Ideia / sugestão (feature request)
+description: Uma melhoria ou recurso novo · An improvement or new feature (English welcome)
 labels: ["melhoria"]
 body:
   - type: textarea

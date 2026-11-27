@@ -1,5 +1,7 @@
 <div align="center">
 
+🇧🇷 **Português** · 🌎 [English](README.en.md)
+
 <img src="assets/puxavideo.ico" width="96" alt="Ícone do PuxaVídeo">
 
 # PuxaVídeo

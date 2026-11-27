@@ -1,11 +1,13 @@
-name: 🐞 Bug / não baixou
-description: Algo deu errado ao usar o PuxaVídeo
+name: 🐞 Bug / não baixou (didn't download)
+description: Algo deu errado ao usar o PuxaVídeo · Something went wrong
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
         Obrigado por avisar! Antes de enviar, clique em **⟳ Atualizar yt-dlp** no app e tente de novo, porque muitos erros somem com isso.
+
+        🌎 *Thanks for reporting! English is welcome. First, click **⟳ Atualizar yt-dlp** (Update yt-dlp) in the app and try again, since that fixes most errors.*
   - type: input
     id: link
     attributes:
