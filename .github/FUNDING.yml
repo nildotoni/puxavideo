@@ -1,6 +1,4 @@
 # Botão "Sponsor" (💖) no topo do repositório.
-# Tire o "#" da linha do serviço que você ativar e coloque seu usuário.
-# github: [nildotoni]        # GitHub Sponsors (precisa se cadastrar em github.com/sponsors)
-# ko_fi: seu_usuario         # ko-fi.com/seu_usuario
-# buy_me_a_coffee: seu_usuario
-# custom: ["https://livepix.gg/seu_usuario"]   # qualquer link (PIX, LivePix, etc.)
+custom: ["https://livepix.gg/nilderas"]   # PIX via LivePix (Brasil)
+# Quando o GitHub Sponsors for aprovado, tire o "#" da linha abaixo:
+# github: [nildotoni]
