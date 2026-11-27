@@ -1,0 +1,39 @@
+name: 🐞 Bug / não baixou
+description: Algo deu errado ao usar o PuxaVídeo
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Antes de enviar, clique em **⟳ Atualizar yt-dlp** no app e tente de novo, porque muitos erros somem com isso.
+  - type: input
+    id: link
+    attributes:
+      label: Link do vídeo
+      description: Só se for público. Não cole links privados.
+      placeholder: https://www.tiktok.com/@.../video/...
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [TikTok, Instagram, YouTube, X / Twitter, Facebook, Outro]
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que aconteceu?
+      description: A mensagem de erro que apareceu no app e o que você esperava.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Trecho do puxavideo.log
+      description: Fica na pasta do app. Cole as últimas linhas (tire dados pessoais, se tiver).
+      render: text
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do PuxaVídeo e do Windows
+      placeholder: "PuxaVídeo 1.0.0, Windows 11"

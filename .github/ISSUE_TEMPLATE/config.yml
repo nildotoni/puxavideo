@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Um site parou de funcionar até no terminal
+    url: https://github.com/yt-dlp/yt-dlp/issues
+    about: Se o próprio yt-dlp falha nesse site, o problema é dele. Veja ou abra a issue lá.

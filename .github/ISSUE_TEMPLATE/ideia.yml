@@ -1,0 +1,16 @@
+name: 💡 Ideia / sugestão
+description: Uma melhoria ou recurso novo
+labels: ["melhoria"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia?
+      description: O que você gostaria que o PuxaVídeo fizesse?
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por que seria útil?
+      description: Conte a situação em que você sentiu falta disso.

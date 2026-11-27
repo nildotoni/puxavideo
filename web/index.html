@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuxaVídeo</title>
+<link rel="icon" href="/icone.ico">
+<style>
+  :root {
+    --bg: #0f1115; --card: #181b22; --linha: #262a34; --texto: #e8eaf0; --fraco: #8b91a1;
+    --cor: #ff3d6e; --cor2: #ff8a3d; --ok: #3ccf8e; --erro: #ff5c5c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--texto); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  header img { width: 40px; height: 40px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -.3px; }
+  h1 span { background: linear-gradient(90deg, var(--cor), var(--cor2)); -webkit-background-clip: text; color: transparent; }
+  header small { color: var(--fraco); display: block; font-size: 13px; }
+  header .sair { margin-left: auto; }
+  .card { background: var(--card); border: 1px solid var(--linha); border-radius: 14px; padding: 18px; }
+  textarea {
+    width: 100%; min-height: 84px; resize: vertical; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid var(--linha); background: #0c0e12; color: var(--texto); font: inherit; outline: none;
+  }
+  textarea:focus { border-color: var(--cor); }
+  .linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  button {
+    font: inherit; border: 1px solid var(--linha); background: #222631; color: var(--texto);
+    padding: 8px 14px; border-radius: 9px; cursor: pointer;
+  }
+  button:hover { border-color: #3a4050; }
+  button.principal {
+    background: linear-gradient(90deg, var(--cor), var(--cor2)); border: 0; font-weight: 600;
+    padding: 10px 22px; margin-left: auto; color: #fff;
+  }
+  button.principal:disabled { opacity: .5; cursor: default; }
+  .seg { display: inline-flex; border: 1px solid var(--linha); border-radius: 9px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; color: var(--fraco); }
+  .seg button.ativo { background: #2b303d; color: var(--texto); }
+  select { font: inherit; background: #222631; color: var(--texto); border: 1px solid var(--linha); border-radius: 9px; padding: 7px 10px; }
+  label { color: var(--fraco); font-size: 13px; }
+  .pasta { color: var(--fraco); font-size: 13px; margin-top: 12px; display: flex; gap: 8px; align-items: center; }
+  .pasta code { color: var(--texto); background: #0c0e12; padding: 3px 8px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 420px; }
+  .pasta button { padding: 3px 10px; font-size: 13px; }
+  h2 { font-size: 14px; color: var(--fraco); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; margin: 28px 0 10px; display: flex; align-items: center; }
+  h2 button { margin-left: auto; font-size: 12px; padding: 3px 10px; text-transform: none; letter-spacing: 0; }
+  .tarefa { background: var(--card); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .tarefa .topo { display: flex; gap: 10px; align-items: center; }
+  .tarefa .nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .tarefa .info { color: var(--fraco); font-size: 12.5px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tarefa .erro { color: var(--erro); font-size: 13px; margin-top: 6px; white-space: normal; }
+  .tarefa button { padding: 4px 10px; font-size: 13px; }
+  .barra { height: 5px; background: #0c0e12; border-radius: 9px; margin-top: 9px; overflow: hidden; }
+  .barra div { height: 100%; background: linear-gradient(90deg, var(--cor), var(--cor2)); transition: width .3s; }
+  .selo { font-size: 12px; padding: 2px 8px; border-radius: 20px; background: #2b303d; color: var(--fraco); white-space: nowrap; }
+  .selo.pronto { background: rgba(60,207,142,.15); color: var(--ok); }
+  .selo.erro { background: rgba(255,92,92,.15); color: var(--erro); }
+  .vazio { color: var(--fraco); text-align: center; padding: 26px; border: 1px dashed var(--linha); border-radius: 12px; }
+  .aviso { background: rgba(255,92,92,.12); color: var(--erro); padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; display: none; }
+  kbd { background: #2b303d; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/icone.ico" alt="">
+    <div>
+      <h1><span>PuxaVídeo</span></h1>
+      <small>TikTok, Instagram, YouTube, X, Facebook e mais de mil sites</small>
+    </div>
+    <button class="sair" id="sair" title="Fecha o app (ele também fecha sozinho uns minutos depois que você fecha esta aba)">Fechar app</button>
+  </header>
+
+  <div class="aviso" id="aviso"></div>
+
+  <div class="card">
+    <textarea id="links" placeholder="Cole o link aqui (pode colar vários, um por linha)" autofocus></textarea>
+    <div class="linha">
+      <button id="colar" title="Cola o que está na área de transferência">📋 Colar</button>
+      <div class="seg" id="modo">
+        <button data-modo="video" class="ativo">🎬 Vídeo MP4</button>
+        <button data-modo="audio">🎵 Só áudio MP3</button>
+      </div>
+      <button class="principal" id="baixar">Baixar</button>
+    </div>
+    <div class="linha">
+      <label for="cookies">Usar login do navegador:</label>
+      <select id="cookies" title="Para reels e vídeos que pedem login. Feche o navegador escolhido antes de baixar.">
+        <option value="">Não (padrão)</option>
+        <option value="chrome">Chrome</option>
+        <option value="edge">Edge</option>
+        <option value="firefox">Firefox</option>
+        <option value="brave">Brave</option>
+        <option value="opera">Opera</option>
+        <option value="operagx">Opera GX</option>
+      </select>
+      <label style="margin-left:auto"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> baixa</label>
+      <button id="atualizarYt" title="Os sites mudam: se algo parar de baixar, atualize">⟳ Atualizar yt-dlp</button>
+    </div>
+    <div class="pasta">
+      Salvando em <code id="pasta">…</code>
+      <button id="trocar">Trocar</button>
+      <button id="abrirPasta">Abrir pasta</button>
+    </div>
+  </div>
+
+  <h2>Downloads <button id="limpar">Limpar concluídos</button></h2>
+  <div id="lista"><div class="vazio">Nenhum download ainda. Cole um link acima.</div></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+let modo = "video";
+let carregouConfig = false;
+
+async function api(caminho, dados) {
+  const r = await fetch(caminho, dados === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(dados)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || "Erro " + r.status);
+  return j;
+}
+
+function aviso(msg) {
+  const a = $("#aviso");
+  a.textContent = msg || "";
+  a.style.display = msg ? "block" : "none";
+}
+
+function marcarModo(m) {
+  modo = m;
+  document.querySelectorAll("#modo button").forEach(b => b.classList.toggle("ativo", b.dataset.modo === m));
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function site(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
+}
+
+function desenhar(tarefas) {
+  const lista = $("#lista");
+  if (!tarefas.length) {
+    lista.innerHTML = '<div class="vazio">Nenhum download ainda. Cole um link acima.</div>';
+    return;
+  }
+  lista.innerHTML = tarefas.map(t => {
+    const nome = t.titulo || site(t.url);
+    const arquivo = t.arquivos.length ? t.arquivos[t.arquivos.length - 1].split(/[\\/]/).pop() : "";
+    let info = esc(t.url), extra = "", acao = "";
+    if (t.status === "baixando") {
+      info = t.pct != null ? `${t.pct.toFixed(0)}% · ${esc(t.vel)} · faltam ${esc(t.eta)}` : "Preparando…";
+      extra = `<div class="barra"><div style="width:${t.pct || 2}%"></div></div>`;
+      acao = `<button data-cancelar="${t.id}">Cancelar</button>`;
+    } else if (t.status === "na fila") {
+      acao = `<button data-cancelar="${t.id}">Cancelar</button>`;
+    } else if (t.status === "pronto") {
+      info = esc(arquivo) + (t.arquivos.length > 1 ? ` (+${t.arquivos.length - 1})` : "");
+      acao = `<button data-abrir="${t.id}">Mostrar na pasta</button>`;
+    } else if (t.status === "erro") {
+      const travado = t.erro.startsWith("TRAVADO: ");
+      extra = `<div class="erro">${esc(travado ? t.erro.slice(9) : t.erro)}</div>`;
+      acao = travado
+        ? `<button data-fechar="${t.id}" title="Fecha o navegador escolhido (todas as janelas) e baixa de novo">Fechar navegador e tentar de novo</button>`
+        : `<button data-repetir="${esc(t.url)}">Tentar de novo</button>`;
+    }
+    const selo = {pronto: "✓ pronto", erro: "erro", baixando: t.modo === "audio" ? "áudio" : "vídeo",
+                  "na fila": "na fila", cancelado: "cancelado"}[t.status] || t.status;
+    return `<div class="tarefa">
+      <div class="topo"><span class="selo ${t.status}">${selo}</span>
+        <div class="nome" title="${esc(nome)}">${esc(nome)}</div>${acao}</div>
+      <div class="info" title="${esc(t.url)}">${info}</div>${extra}</div>`;
+  }).join("");
+}
+
+async function atualizar() {
+  try {
+    const e = await api("/api/estado");
+    aviso(e.ytdlp ? "" : "yt-dlp não está instalado. Abra o PowerShell e rode: winget install yt-dlp.yt-dlp");
+    $("#pasta").textContent = e.config.pasta;
+    $("#pasta").title = e.config.pasta;
+    if (!carregouConfig) {
+      marcarModo(e.config.modo);
+      $("#cookies").value = e.config.cookies;
+      carregouConfig = true;
+    }
+    desenhar(e.tarefas);
+  } catch {
+    aviso("O PuxaVídeo foi fechado. Abra de novo pelo atalho.");
+  }
+}
+
+async function baixar(texto) {
+  const urls = (texto ?? $("#links").value).trim();
+  if (!urls) { $("#links").focus(); return; }
+  $("#baixar").disabled = true;
+  try {
+    await api("/api/baixar", {urls, modo, cookies: $("#cookies").value});
+    if (texto === undefined) $("#links").value = "";
+    aviso("");
+  } catch (e) { aviso(e.message); }
+  $("#baixar").disabled = false;
+  atualizar();
+}
+
+$("#baixar").onclick = () => baixar();
+$("#links").addEventListener("keydown", e => { if (e.key === "Enter" && e.ctrlKey) baixar(); });
+$("#colar").onclick = async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    const atual = $("#links").value.trim();
+    $("#links").value = atual ? atual + "\n" + t : t;
+  } catch { aviso("Não consegui ler a área de transferência. Cole com Ctrl+V."); }
+  $("#links").focus();
+};
+document.querySelectorAll("#modo button").forEach(b => b.onclick = () => marcarModo(b.dataset.modo));
+$("#trocar").onclick = async () => { const r = await api("/api/pasta", {}); $("#pasta").textContent = r.pasta; };
+$("#abrirPasta").onclick = () => api("/api/abrir", {});
+$("#limpar").onclick = () => api("/api/limpar", {}).then(atualizar);
+$("#sair").onclick = async () => {
+  await api("/api/sair", {}).catch(() => {});
+  document.body.innerHTML = '<main><div class="vazio" style="margin-top:80px">PuxaVídeo fechado. Pode fechar esta aba.</div></main>';
+  clearInterval(relogio);
+};
+$("#lista").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.abrir) api("/api/abrir", {id: b.dataset.abrir});
+  if (b.dataset.cancelar) api("/api/cancelar", {id: b.dataset.cancelar}).then(atualizar);
+  if (b.dataset.repetir) baixar(b.dataset.repetir);
+  if (b.dataset.fechar && confirm("Fechar o navegador agora? Abas abertas podem ser restauradas depois pelo próprio navegador."))
+    api("/api/fechar-e-repetir", {id: b.dataset.fechar}).then(atualizar).catch(e => aviso(e.message));
+};
+$("#atualizarYt").onclick = async () => {
+  const b = $("#atualizarYt");
+  b.disabled = true; b.textContent = "Atualizando…";
+  try { const r = await api("/api/atualizar", {}); aviso(""); alert("yt-dlp: " + r.msg); }
+  catch (e) { aviso(e.message); }
+  b.disabled = false; b.textContent = "⟳ Atualizar yt-dlp";
+};
+
+let relogio;
+if (location.search.includes("demo")) {
+  // Modo demonstração (para prints do README): dados de exemplo, sem tocar no servidor.
+  $("#pasta").textContent = "C:\\Users\\voce\\Downloads\\PuxaVideo";
+  $("#cookies").value = "operagx";
+  $("#links").value = "https://www.instagram.com/reel/...";
+  desenhar([
+    {id: "1", url: "https://www.tiktok.com/@exemplo/video/1", status: "baixando", modo: "video", pct: 64, vel: "8.20MiB/s", eta: "00:02", titulo: "Receita de pão em 5 minutos", arquivos: []},
+    {id: "2", url: "https://www.instagram.com/reel/abc", status: "pronto", modo: "video", titulo: "Pôr do sol na praia", arquivos: ["C:\\x\\praia - Pôr do sol na praia [abc].mp4"]},
+    {id: "3", url: "https://www.youtube.com/watch?v=xyz", status: "pronto", modo: "audio", titulo: "Podcast episódio 42", arquivos: ["C:\\x\\Podcast episódio 42 [xyz].mp3"]},
+  ]);
+} else {
+  atualizar();
+  relogio = setInterval(atualizar, 1000);
+}
+</script>
+</body>
+</html>
