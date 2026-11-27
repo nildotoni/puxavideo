@@ -75,7 +75,7 @@ Assim a interface fica leve, bonita e abre instantaneamente. Ela funciona só no
 </details>
 
 <details>
-<summary><b>Por que o zip tem cerca de 300 MB?</b></summary>
+<summary><b>Por que é tão grande? (zip de cerca de 140 MB, pasta de cerca de 320 MB)</b></summary>
 
 Quase tudo é o **ffmpeg**, que junta o vídeo com o áudio e converte para MP3. Ele vai incluído para você não precisar instalar nada.
 </details>
