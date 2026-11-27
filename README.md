@@ -15,6 +15,7 @@ Baixe vídeos do TikTok, Instagram, YouTube, X, Facebook e de [mais de mil sites
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows)](#)
 [![Apoie via PIX](https://img.shields.io/badge/apoie-PIX-32BCAD?logo=pix&logoColor=white)](https://livepix.gg/nilderas)
+[![GitHub Sponsors](https://img.shields.io/badge/sponsor-GitHub-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/nildotoni)
 
 <img src="docs/screenshot.png" width="720" alt="Tela do PuxaVídeo: caixa para colar o link, botões Vídeo MP4 e Só áudio MP3, e a lista de downloads com barra de progresso">
 
@@ -113,7 +114,10 @@ Quer ajudar? Leia o [guia de contribuição](CONTRIBUTING.md). Ideias e bugs vã
 
 O PuxaVídeo é gratuito, sem anúncios, e vai continuar assim. Se ele te ajudou e você quiser pagar um café para o desenvolvedor:
 
-[![Apoie via PIX](https://img.shields.io/badge/Apoie_via_PIX-LivePix-32BCAD?style=for-the-badge&logo=pix&logoColor=white)](https://livepix.gg/nilderas)
+| 🇧🇷 No Brasil | 🌎 From abroad |
+|:---:|:---:|
+| [![Apoie via PIX](https://img.shields.io/badge/Apoie_via_PIX-LivePix-32BCAD?style=for-the-badge&logo=pix&logoColor=white)](https://livepix.gg/nilderas) | [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/nildotoni) |
+| PIX, na hora | Credit card, any country |
 
 Qualquer valor ajuda, e doar é totalmente opcional. Outras formas de apoiar, que também valem muito:
 
