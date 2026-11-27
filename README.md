@@ -110,14 +110,14 @@ powershell -ExecutionPolicy Bypass -File criar_atalho.ps1  # atalhos na Área de
 
 Quer ajudar? Leia o [guia de contribuição](CONTRIBUTING.md). Ideias e bugs vão nas [issues](https://github.com/nildotoni/puxavideo/issues).
 
-## 💛 Apoie o projeto
+## ☕ Me paga um cafezinho?
 
-O PuxaVídeo é gratuito, sem anúncios, e vai continuar assim. Se ele te ajudou e você quiser pagar um café para o desenvolvedor:
+O PuxaVídeo é gratuito, sem anúncios, e vai continuar assim. Se ele te salvou algum vídeo e você quiser agradecer, um cafezinho já deixa o dia mais feliz. É uma doação única, sem assinatura e sem compromisso:
 
 | 🇧🇷 No Brasil | 🌎 From abroad |
 |:---:|:---:|
 | [![Apoie via PIX](https://img.shields.io/badge/Apoie_via_PIX-LivePix-32BCAD?style=for-the-badge&logo=pix&logoColor=white)](https://livepix.gg/nilderas) | [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/nildotoni) |
-| PIX, na hora | Credit card, any country |
+| PIX, qualquer valor | Buy me a coffee, one-time · credit card, any country |
 
 Qualquer valor ajuda, e doar é totalmente opcional. Outras formas de apoiar, que também valem muito:
 
